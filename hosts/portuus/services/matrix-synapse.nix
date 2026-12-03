@@ -29,6 +29,12 @@
           per_second = 1;
           burst_count = 20;
         };
+        matrix_rtc.transports = [
+          {
+            type = "livekit";
+            livekit_service_url = "https://${constants.domain}/livekit/jwt";
+          }
+        ];
       };
       bridges = {
         whatsapp = {
