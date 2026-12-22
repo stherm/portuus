@@ -6,35 +6,27 @@
 }:
 
 {
-  imports = [ inputs.synix.nixosModules.gitea-actions-runner ];
+  imports = [ inputs.synix.nixosModules.forgejo-runner ];
 
-  services.gitea-actions-runner.instances.nix = {
+  services.forgejo-runner.instances.nix = {
     enable = true;
-    url = "http://127.0.0.1:${toString config.services.forgejo.settings.server.HTTP_PORT}";
-    tokenFile = config.sops.templates."gitea-actions-runner/nix/token".path;
     settings = {
       runner = {
         capacity = 2;
         timeout = "12h";
       };
-      host.workdir_parent = "/var/lib/gitea-runner-work";
+      server.connections.default = {
+        url = "http://127.0.0.1:${toString config.services.forgejo.settings.server.HTTP_PORT}";
+        uuid = "9ae86d55-da3c-4b38-b497-98d140e5be8c";
+      };
     };
+    secrets.server.connections.default.token_url = config.sops.secrets."forgejo-runner/nix/token".path;
   };
 
-  systemd = {
-    services.gitea-runner-nix.serviceConfig = {
-      SupplementaryGroups = lib.mkForce [ ];
-      ReadWritePaths = [ "/var/lib/gitea-runner-work" ];
-    };
-    tmpfiles.rules = [ "d /var/lib/gitea-runner-work 0750 gitea-runner gitea-runner - -" ];
-  };
+  systemd.services.forgejo-runner-nix.serviceConfig.StateDirectory = lib.mkForce [
+    "forgejo-runner/nix"
+    "gitea-runner"
+  ];
 
-  nix.settings.allowed-users = [ "*" ];
-
-  sops = {
-    secrets."gitea-actions-runner/nix/token" = { };
-    templates."gitea-actions-runner/nix/token".content = ''
-      TOKEN=${config.sops.placeholder."gitea-actions-runner/nix/token"}
-    '';
-  };
+  sops.secrets."forgejo-runner/nix/token" = { };
 }

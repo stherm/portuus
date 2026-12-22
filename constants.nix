@@ -85,7 +85,7 @@ rec {
       port = 25567;
     };
     minecraft-cobbleverse = {
-      enable = true;
+      enable = false;
       port = 25568;
     };
     nextcloud = {

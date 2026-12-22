@@ -1,19 +1,18 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-old-stable.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs-old-stable.url = "github:nixos/nixpkgs/nixos-26.05";
 
     synix = {
-      url = "git+https://git.sid.ovh/sid/synix.git?ref=release-26.05";
+      url = "git+https://git.sid.ovh/sid/synix.git?ref=develop";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nixpkgs-php.follows = "nixpkgs";
     };
 
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
     nixos-mailserver.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";

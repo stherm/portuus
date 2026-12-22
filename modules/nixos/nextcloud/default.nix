@@ -20,7 +20,6 @@ let
     mkDefault
     mkEnableOption
     mkIf
-    mkMerge
     mkOption
     optional
     optionalAttrs
@@ -86,11 +85,7 @@ in
     services.nextcloud = {
       hostName = fqdn;
       https = if cfg.reverseProxy.enable then cfg.reverseProxy.forceSSL else mkDefault false;
-      config = {
-        adminuser = mkDefault "nextcloud";
-        adminpassFile = mkDefault config.sops.secrets."nextcloud/admin-pass".path;
-        dbtype = mkDefault "pgsql";
-      };
+      config.dbtype = mkDefault "pgsql";
       database.createLocally = mkDefault true;
       configureRedis = mkDefault true;
       extraAppsEnable = mkDefault true;
@@ -189,23 +184,16 @@ in
         group = "nextcloud";
         mode = "0440";
       in
-      mkMerge [
-        {
-          secrets."nextcloud/admin-pass" = {
-            inherit owner group mode;
-          };
-        }
-        (mkIf cfg.mailIntegration.enable {
-          secrets."nextcloud/smtp-password" = {
-            inherit owner group mode;
-          };
-          templates."nextcloud" = {
-            inherit owner group mode;
-            content = ''
-              {"mail_smtppassword":"${config.sops.placeholder."nextcloud/smtp-password"}"}
-            '';
-          };
-        })
-      ];
+      mkIf cfg.mailIntegration.enable {
+        secrets."nextcloud/smtp-password" = {
+          inherit owner group mode;
+        };
+        templates."nextcloud" = {
+          inherit owner group mode;
+          content = ''
+            {"mail_smtppassword":"${config.sops.placeholder."nextcloud/smtp-password"}"}
+          '';
+        };
+      };
   };
 }

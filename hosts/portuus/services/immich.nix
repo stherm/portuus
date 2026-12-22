@@ -18,7 +18,6 @@ in
 
   services.immich = {
     enable = true;
-    package = pkgs.unstable.immich;
     reverseProxy = {
       enable = true;
       inherit (s) subdomain;

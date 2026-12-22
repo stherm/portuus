@@ -10,12 +10,9 @@
 
   services.tailscale = {
     enable = true;
-    tailnets.portuus = {
-      loginServer = "https://hs.portuus.de";
-      authKeyFile = config.sops.secrets."tailscale/auth-key".path;
-      enableSSH = true;
-      default = true;
-    };
+    loginServer = "https://hs.portuus.de";
+    authKeyFile = config.sops.secrets."tailscale/auth-key".path;
+    enableSSH = true;
   };
 
   sops.secrets."tailscale/auth-key" = { };

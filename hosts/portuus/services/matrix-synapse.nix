@@ -7,6 +7,31 @@
   ...
 }:
 
+let
+  synapse = config.services.matrix-synapse;
+
+  bridges = [
+    "whatsapp"
+    "signal"
+  ];
+
+  bridgeSecrets = [
+    "encryption-pickle-key"
+    "provisioning-shared-secret"
+    "public-media-signing-key"
+    "direct-media-server-key"
+  ];
+
+  ownedBy = name: {
+    owner = name;
+    group = name;
+    mode = "0400";
+  };
+
+  envName = name: lib.toUpper (builtins.replaceStrings [ "-" ] [ "_" ] name);
+
+  bridgeEnvFile = bridge: config.sops.templates."mautrix-${bridge}/env-file".path;
+in
 {
   imports = [
     inputs.synix.nixosModules.matrix-synapse
@@ -20,9 +45,10 @@
   services = {
     matrix-synapse = {
       enable = true;
-      sops = true;
       dataDir = "/data/matrix-synapse";
+      nginx.maxUploadSize = "200M";
       settings = {
+        registration_shared_secret_path = config.sops.secrets."matrix/registration-shared-secret".path;
         max_upload_size = "200M";
         max_event_delay_duration = "24h";
         rc_delayed_event_mgmt = {
@@ -40,21 +66,20 @@
         whatsapp = {
           enable = true;
           admin = "@steffen:portuus.de";
+          environmentFile = bridgeEnvFile "whatsapp";
         };
         signal = {
           enable = true;
           admin = "@steffen:portuus.de";
+          environmentFile = bridgeEnvFile "signal";
         };
       };
     };
 
     maubot = {
       enable = true;
-      sops = true;
       dataDir = "/data/maubot";
-      admins = [
-        "steffen"
-      ];
+      extraConfigFile = config.sops.templates."maubot/extra-config-file".path;
       plugins = with config.services.maubot.package.plugins; [
         choose
         dice
@@ -74,9 +99,6 @@
         xkcd
       ];
     };
-
-    livekit.enable = lib.mkForce false;
-    lk-jwt-service.enable = lib.mkForce false;
 
     nginx.virtualHosts = {
       "matrix.tail" = {
@@ -104,7 +126,6 @@
       };
 
       "${config.networking.domain}" = {
-        locations."/_matrix".extraConfig = "client_max_body_size 200M;";
         enableACME = lib.mkForce false;
         forceSSL = lib.mkForce false;
         listen = lib.mkForce [
@@ -117,9 +138,45 @@
     };
   };
 
-  systemd.services = {
-    lk-jwt-service.enable = false;
+  sops = {
+    secrets = {
+      "matrix/registration-shared-secret" = ownedBy "matrix-synapse";
+      "maubot/admins/steffen" = ownedBy "maubot";
+    }
+    // lib.listToAttrs (
+      lib.concatMap (
+        bridge: map (secret: lib.nameValuePair "mautrix-${bridge}/${secret}" (ownedBy "mautrix-${bridge}")) bridgeSecrets
+      ) bridges
+    );
 
+    templates = {
+      "maubot/extra-config-file" = ownedBy "maubot" // {
+        content = ''
+          homeservers:
+            ${synapse.settings.server_name}:
+              url: http://127.0.0.1:${toString synapse.port}
+              secret: ${config.sops.placeholder."matrix/registration-shared-secret"}
+          admins:
+            steffen: ${config.sops.placeholder."maubot/admins/steffen"}
+        '';
+      };
+    }
+    // lib.listToAttrs (
+      map (
+        bridge:
+        lib.nameValuePair "mautrix-${bridge}/env-file" (
+          ownedBy "mautrix-${bridge}"
+          // {
+            content = lib.concatMapStrings (
+              secret: "${envName "mautrix-${bridge}-${secret}"}=${config.sops.placeholder."mautrix-${bridge}/${secret}"}\n"
+            ) bridgeSecrets;
+          }
+        )
+      ) bridges
+    );
+  };
+
+  systemd.services = {
     postgresql-synapse-nopass = {
       description = "Remove the default password of the matrix-synapse database role";
       after = [ "postgresql.target" ];
