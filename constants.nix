@@ -44,7 +44,7 @@ rec {
       sshPort = 2222;
     };
     gmod = {
-      enable = true;
+      enable = false;
       port = 27015;
     };
     headscale = {
