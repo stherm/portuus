@@ -143,28 +143,32 @@ in
     unitConfig.RequiresMountsFor = [ dataDir ];
   });
 
-  services.postfix.settings = {
-    main = {
-      relayhost = [ "[${edgeIp}]:${toString c.mail-relay.port}" ];
-      smtpd_client_auth_rate_limit = 10;
-      smtpd_client_connection_rate_limit = 30;
-      smtpd_relay_restrictions = lib.mkForce [
-        "permit_sasl_authenticated"
-        "reject_unauth_destination"
-      ];
-    };
-    master = {
-      ${toString mp.smtp} = mkProxyListener [ ];
-      ${toString mp.submission-tls} = mkProxyListener master.submissions.args;
-    };
-  };
+  services = {
+    kresd.enable = true;
 
-  services.dovecot2.settings = {
-    haproxy_trusted_networks = [ "${edgeIp}/32" ];
-    "service imap-login"."inet_listener imaps_proxy" = {
-      port = mp.imap;
-      ssl = true;
-      haproxy = true;
+    postfix.settings = {
+      main = {
+        relayhost = [ "[${edgeIp}]:${toString c.mail-relay.port}" ];
+        smtpd_client_auth_rate_limit = 10;
+        smtpd_client_connection_rate_limit = 30;
+        smtpd_relay_restrictions = lib.mkForce [
+          "permit_sasl_authenticated"
+          "reject_unauth_destination"
+        ];
+      };
+      master = {
+        ${toString mp.smtp} = mkProxyListener [ ];
+        ${toString mp.submission-tls} = mkProxyListener master.submissions.args;
+      };
+    };
+
+    dovecot2.settings = {
+      haproxy_trusted_networks = [ "${edgeIp}/32" ];
+      "service imap-login"."inet_listener imaps_proxy" = {
+        port = mp.imap;
+        ssl = true;
+        haproxy = true;
+      };
     };
   };
 }

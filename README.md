@@ -36,7 +36,7 @@ Only the servers are on the Tailnet. Clients connect through the public edge.
 - HTTPS: `https://git.portuus.de/<owner>/<repo>.git`, proxied by edge to portuus port 3456.
 - SSH: `forgejo@git.portuus.de:<owner>/<repo>.git` on port 2222; edge forwards it to the portuus sshd (port 2299).
 - CI: Forgejo Actions with a host-executor runner on portuus (`forgejo/runner.nix`, synix
-  `gitea-actions-runner` module, label `portuus-nix`). Repos use `.forgejo/workflows/*.yml` with
+  `forgejo-runner` module, label `portuus-nix`). Repos use `.forgejo/workflows/*.yml` with
   `runs-on: portuus-nix`.
 - aarch64: portuus emulates `aarch64-linux` via binfmt/QEMU (`boot.binfmt.emulatedSystems` in
   `hosts/portuus/boot.nix`), so the runner can build ARM configs (e.g. Raspberry Pi) through the
