@@ -125,11 +125,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1797930005,
-        "narHash": "sha256-4Uno80ohSvVLKRPuh5wW3FwJEhNtRD6TiXIbV8HXvFY=",
+        "lastModified": 1797977469,
+        "narHash": "sha256-Giw5uOa2DsVDyDbYb4uYBGJtRA/AdVoKbAME4LRCykc=",
         "ref": "master",
-        "rev": "44b9ed25608849a9e22b7f8a5989d473105afeda",
-        "revCount": 2314,
+        "rev": "803b656841495bd33efc32c3436c7363d65c6dbf",
+        "revCount": 2323,
         "type": "git",
         "url": "https://git.portuus.de/pnp/charbogen.git"
       },
@@ -935,11 +935,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789514889,
-        "narHash": "sha256-PFD1nxptCXJyJoiYO1gf/5Vv43yqGpHtMC6LUhl9/pQ=",
+        "lastModified": 1796777749,
+        "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "59f4ca0d063a1a3ec722c88b51a33004862e5379",
+        "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
         "type": "github"
       },
       "original": {
