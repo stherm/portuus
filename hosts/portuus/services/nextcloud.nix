@@ -12,10 +12,10 @@ let
   s = c.services.nextcloud;
 
   package = pkgs.nextcloud35.overrideAttrs (old: rec {
-    version = "35.0.2";
+    version = "35.0.4";
     src = pkgs.fetchurl {
       url = "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2";
-      hash = "sha256-38eVXq7FYh3pDgMdEPdgBhc7Pz4x1dbhdIIdHaFPFi0=";
+      hash = "sha256-USumGliqAz1Cwf5nJjfCbDgmt4aE4YJg8UR6VdPR1ew=";
     };
   });
 in
