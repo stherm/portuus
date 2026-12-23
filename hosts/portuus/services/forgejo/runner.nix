@@ -2,6 +2,7 @@
   inputs,
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -10,6 +11,10 @@
 
   services.forgejo-runner.instances.nix = {
     enable = true;
+    hostPackages = with pkgs; [
+      git
+      git-lfs
+    ];
     settings = {
       runner = {
         capacity = 2;
