@@ -31,6 +31,18 @@ let
   envName = name: lib.toUpper (builtins.replaceStrings [ "-" ] [ "_" ] name);
 
   bridgeEnvFile = bridge: config.sops.templates."mautrix-${bridge}/env-file".path;
+
+  maubotGithub = config.services.maubot.package.plugins.github.overrideAttrs (old: {
+    src = pkgs.fetchFromGitHub {
+      owner = "maubot";
+      repo = "github";
+      rev = "6922f1111e4b7fc5c0e82f65d3b129902915ff80";
+      hash = "sha256-+WBuceVI/ScfFBsLQCerQaAQXovj7qmpW1eELrKS2SE=";
+    };
+    postPatch = (old.postPatch or "") + ''
+      sed -i "/^from sqlalchemy/d" github/avatar_manager.py
+    '';
+  });
 in
 {
   imports = [
@@ -83,11 +95,10 @@ in
       plugins = with config.services.maubot.package.plugins; [
         choose
         dice
-        github
-        karma
+        maubotGithub
         poll
         reactbot
-        reminder
+        reminder-agenda
         tex
         timein
         timer
@@ -96,7 +107,6 @@ in
         urlpreview
         weather
         webhook
-        xkcd
       ];
     };
 
