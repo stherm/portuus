@@ -5,7 +5,7 @@
     nixpkgs-old-stable.url = "github:nixos/nixpkgs/nixos-26.05";
 
     synix = {
-      url = "git+https://git.sid.ovh/sid/synix.git?ref=develop";
+      url = "git+https://git.sid.ovh/sid/synix.git?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -21,7 +21,7 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    charbogen.url = "git+https://git.portuus.de/pnp/charbogen.git?ref=master";
+    charbogen.url = "git+https://git.portuus.de/pnp/charbogen.git?ref=master&lfs=1";
     charbogen.inputs.nixpkgs.follows = "nixpkgs";
 
     website-ff.url = "git+https://git.portuus.de/steffen/website-ff.git?ref=main";

@@ -126,6 +126,7 @@
       },
       "locked": {
         "lastModified": 1797977469,
+        "lfs": true,
         "narHash": "sha256-Giw5uOa2DsVDyDbYb4uYBGJtRA/AdVoKbAME4LRCykc=",
         "ref": "master",
         "rev": "803b656841495bd33efc32c3436c7363d65c6dbf",
@@ -134,6 +135,7 @@
         "url": "https://git.portuus.de/pnp/charbogen.git"
       },
       "original": {
+        "lfs": true,
         "ref": "master",
         "type": "git",
         "url": "https://git.portuus.de/pnp/charbogen.git"
@@ -1094,16 +1096,16 @@
         "stylix": "stylix"
       },
       "locked": {
-        "lastModified": 1797949679,
-        "narHash": "sha256-JGdT18RvSdKGc9azeCc9lIuoauDfJPqC8CD01X7ZX18=",
-        "ref": "develop",
-        "rev": "1fd15dbe47e301b565583b424324ba383a2e05ca",
-        "revCount": 478,
+        "lastModified": 1798071352,
+        "narHash": "sha256-e2fd7csiNw1C6aJedVToO4G4/m4POJZQlyk+TmZgEN4=",
+        "ref": "release-26.11",
+        "rev": "f2859fd4ea0a698e42d2207863827cce1f07e0fd",
+        "revCount": 483,
         "type": "git",
         "url": "https://git.sid.ovh/sid/synix.git"
       },
       "original": {
-        "ref": "develop",
+        "ref": "release-26.11",
         "type": "git",
         "url": "https://git.sid.ovh/sid/synix.git"
       }

@@ -7,9 +7,13 @@
   "tagOwners": {
     "tag:server": ["group:admin"]
   },
+  "autoApprovers": {
+    "exitNode": ["edge@"]
+  },
   "acls": [
     {"action": "accept", "src": ["group:admin"], "dst": ["group:servers:*"]},
     {"action": "accept", "src": ["group:admin"], "dst": ["group:iot:*"]},
+    {"action": "accept", "src": ["group:admin"], "dst": ["autogroup:internet:*"]},
     {"action": "accept", "src": ["group:servers"], "dst": ["group:servers:*"]},
     {"action": "accept", "src": ["steffen@"], "dst": ["steffen@:*"]}
   ],
